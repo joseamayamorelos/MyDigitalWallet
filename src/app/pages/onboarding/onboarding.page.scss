@@ -1,0 +1,118 @@
+.onboarding-content {
+  --background: var(--ion-color-dark);
+}
+
+.onboarding-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: float 10s ease-in-out infinite;
+}
+
+.shape-1 {
+  width: 300px;
+  height: 300px;
+  background: var(--ion-color-primary);
+  top: -100px;
+  right: -50px;
+}
+
+.shape-2 {
+  width: 400px;
+  height: 400px;
+  background: var(--ion-color-secondary);
+  bottom: -150px;
+  left: -100px;
+  animation-delay: -3s;
+}
+
+.shape-3 {
+  width: 200px;
+  height: 200px;
+  background: var(--ion-color-tertiary);
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -5s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+.onboarding-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 40px 24px;
+}
+
+.logo-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .brand-logo {
+    width: 120px;
+    height: auto;
+    filter: drop-shadow(0 8px 24px rgba(0, 208, 156, 0.4));
+  }
+
+  .fallback-logo {
+    font-size: 80px;
+    color: var(--ion-color-primary);
+    filter: drop-shadow(0 8px 24px rgba(0, 208, 156, 0.4));
+  }
+}
+
+.content-area {
+  padding: 32px 24px;
+  text-align: center;
+
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #ffffff 0%, var(--ion-color-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--ion-color-medium);
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+
+  .action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .btn-secondary {
+      --color: var(--ion-color-light);
+      font-weight: 600;
+    }
+  }
+}

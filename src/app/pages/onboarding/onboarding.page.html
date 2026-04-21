@@ -1,0 +1,30 @@
+<ion-content [fullscreen]="true" class="onboarding-content">
+  <div class="onboarding-bg">
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+  </div>
+
+  <div class="onboarding-container">
+    <div class="logo-area">
+      <img src="assets/logo.png" alt="MyDigitalWallet Logo" class="brand-logo" *ngIf="true" onerror="this.style.display='none'"/>
+      <div class="fallback-logo" *ngIf="false">
+        <ion-icon name="wallet"></ion-icon>
+      </div>
+    </div>
+
+    <div class="content-area glass-panel">
+      <h1>MyDigitalWallet</h1>
+      <p class="subtitle">La nueva era de tus finanzas. Premium, rápida y segura.</p>
+
+      <div class="action-buttons">
+        <ion-button expand="block" class="btn-primary" (click)="goToLogin()">
+          Iniciar Sesión
+        </ion-button>
+        <ion-button expand="block" fill="clear" class="btn-secondary" (click)="goToRegister()">
+          Crear una cuenta
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

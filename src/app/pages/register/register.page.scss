@@ -1,0 +1,208 @@
+.register-content {
+  --background: var(--ion-color-dark);
+}
+
+.register-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  .bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
+
+    &-1 {
+      width: 350px;
+      height: 350px;
+      background: var(--ion-color-tertiary);
+      top: -100px;
+      left: -100px;
+    }
+
+    &-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--ion-color-primary);
+      bottom: 0;
+      right: -50px;
+    }
+  }
+}
+
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.register-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-top: 16px;
+
+  .back-btn {
+    --color: var(--ion-color-medium);
+    --padding-start: 0;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .header-text {
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ion-text-color);
+      margin: 0 0 4px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff, var(--ion-color-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      font-size: 14px;
+      color: var(--ion-color-medium);
+      margin: 0;
+    }
+  }
+}
+
+.card-form {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  .form-group { flex: 1; min-width: 0; }
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ion-color-medium);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 4px;
+  }
+
+  .input-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 4px 16px;
+    transition: all 0.3s ease;
+
+    &:focus-within {
+      border-color: var(--ion-color-primary);
+      box-shadow: 0 0 0 3px rgba(var(--ion-color-primary-rgb), 0.15);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    &.select-wrapper { padding: 4px 16px; }
+
+    .input-icon {
+      font-size: 20px;
+      color: var(--ion-color-medium);
+      flex-shrink: 0;
+      margin-right: 12px;
+    }
+
+    .input-icon-right {
+      font-size: 20px;
+      color: var(--ion-color-medium);
+      flex-shrink: 0;
+      margin-left: 12px;
+      cursor: pointer;
+      transition: color 0.2s;
+
+      &:hover { color: var(--ion-color-primary); }
+    }
+
+    .form-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--ion-text-color);
+      font-size: 16px;
+      padding: 14px 0;
+      min-width: 0;
+
+      &::placeholder { color: var(--ion-color-medium-shade); }
+    }
+
+    .form-select {
+      flex: 1;
+      --color: var(--ion-text-color);
+      --placeholder-color: var(--ion-color-medium-shade);
+      --background: transparent;
+      font-size: 16px;
+      padding: 0;
+      min-height: 52px;
+    }
+  }
+
+  .error-msg {
+    font-size: 12px;
+    color: var(--ion-color-danger);
+    margin-top: 6px;
+    margin-left: 4px;
+    display: block;
+  }
+}
+
+.btn-primary {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+  --border-radius: 16px;
+  --box-shadow: 0 8px 24px rgba(var(--ion-color-primary-rgb), 0.4);
+  font-weight: 700;
+  font-size: 16px;
+  height: 56px;
+  margin-top: 16px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 32px;
+  padding-bottom: 24px;
+
+  p {
+    font-size: 15px;
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+
+  a {
+    color: var(--ion-color-primary);
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 4px;
+    transition: filter 0.2s;
+
+    &:active {
+      filter: brightness(1.2);
+    }
+  }
+}

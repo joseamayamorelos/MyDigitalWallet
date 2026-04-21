@@ -1,0 +1,64 @@
+.balance-container {
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: var(--ion-color-primary);
+    filter: blur(60px);
+    opacity: 0.15;
+    border-radius: 50%;
+  }
+
+  .balance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+
+    .label { 
+      font-size: 14px; 
+      font-weight: 500;
+      color: var(--ion-color-medium); 
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .toggle-btn { 
+      --color: var(--ion-color-primary);
+      margin: 0;
+      height: 32px;
+    }
+  }
+
+  .balance-amount {
+    font-size: 38px;
+    font-weight: 800;
+    margin-top: 4px;
+    letter-spacing: -1px;
+    color: var(--ion-text-color);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+
+    span {
+      background: linear-gradient(to right, #ffffff, var(--ion-color-light-shade));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hidden-balance {
+      letter-spacing: 4px;
+      font-size: 32px;
+      margin-top: 6px;
+    }
+  }
+}

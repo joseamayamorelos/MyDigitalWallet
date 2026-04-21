@@ -1,0 +1,158 @@
+.wallet-card {
+  width: 100%;
+  height: 200px;
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-size: 200% 200%;
+  transition: transform 0.3s ease;
+
+  /* Glossy overlay effect */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      to bottom right,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.05) 40%,
+      rgba(255, 255, 255, 0) 50%
+    );
+    transform: rotate(30deg);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+
+    .card-bank {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .card-chip {
+      width: 42px;
+      height: 30px;
+      background: linear-gradient(135deg, #e5c158, #ffe58f, #d4af37);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      padding: 6px 5px;
+      box-shadow: inset 0 1px 3px rgba(255,255,255,0.5), 0 2px 4px rgba(0,0,0,0.2);
+
+      .chip-line {
+        height: 1px;
+        background: rgba(0, 0, 0, 0.3);
+      }
+    }
+  }
+
+  .card-number {
+    font-size: 22px;
+    letter-spacing: 5px;
+    font-weight: 600;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 2;
+
+    .label {
+      font-size: 10px;
+      opacity: 0.8;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .value {
+      font-size: 14px;
+      font-weight: 600;
+      display: block;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    
+    .card-holder {
+      flex: 1;
+    }
+    
+    .card-expiry {
+      margin-right: 20px;
+    }
+  }
+}
+
+.visa-text {
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  color: #fff;
+  letter-spacing: -1px;
+  font-family: 'Times New Roman', serif;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.mc-circles {
+  position: relative;
+  width: 44px;
+  height: 28px;
+
+  .mc-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    opacity: 0.92;
+
+    &.mc-left {
+      left: 0;
+      background: #eb001b;
+    }
+
+    &.mc-right {
+      left: 16px;
+      background: #f79e1b;
+      mix-blend-mode: screen;
+    }
+  }
+}

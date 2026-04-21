@@ -1,0 +1,59 @@
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 8px;
+
+  .action-btn {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    .icon-wrapper {
+      width: 56px;
+      height: 56px;
+      border-radius: 20px;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, transparent, rgba(0, 208, 156, 0.1));
+      }
+
+      ion-icon {
+        font-size: 24px;
+        color: var(--ion-color-primary);
+        z-index: 1;
+      }
+    }
+
+    span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ion-color-medium);
+      letter-spacing: 0.2px;
+    }
+  }
+}

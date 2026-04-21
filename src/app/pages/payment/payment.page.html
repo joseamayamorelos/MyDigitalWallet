@@ -1,0 +1,130 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Pagos</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="activeSegment" (ionChange)="onSegmentChange()">
+      <ion-segment-button value="pay">
+        <ion-label>Pagar</ion-label>
+        <ion-icon name="card-outline"></ion-icon>
+      </ion-segment-button>
+      <ion-segment-button value="history">
+        <ion-label>Historial</ion-label>
+        <ion-icon name="calendar-outline"></ion-icon>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div *ngIf="activeSegment === 'pay'">
+
+    <app-skeleton-loading *ngIf="loading" type="card"></app-skeleton-loading>
+
+    <ng-container *ngIf="!loading">
+
+      <div *ngIf="cards.length === 0" class="no-cards-msg">
+        <ion-icon name="card-outline"></ion-icon>
+        <p>No tienes tarjetas registradas.</p>
+        <ion-button routerLink="/add-card" shape="round" size="small">
+          Agregar tarjeta
+        </ion-button>
+      </div>
+
+      <form *ngIf="cards.length > 0" [formGroup]="paymentForm">
+
+        <div class="form-group">
+          <label class="form-label">Tarjeta</label>
+          <div class="card-list">
+            <div *ngFor="let card of cards" class="card-option"
+              [class.active]="paymentForm.get('cardId')?.value === card.id"
+              (click)="paymentForm.get('cardId')?.setValue(card.id)">
+              <ion-icon [name]="card.type === 'visa' ? 'card-outline' : 'card'"></ion-icon>
+              <div class="card-info">
+                <span class="card-type">
+                  {{ card.type | uppercase }}
+                  <span *ngIf="card.id === defaultCardId" class="default-tag">★ Default</span>
+                </span>
+                <span class="card-num">•••• {{ card.cardNumber }}</span>
+              </div>
+              <ion-icon *ngIf="paymentForm.get('cardId')?.value === card.id" name="checkmark-circle"
+                class="check"></ion-icon>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Monto</label>
+          <div class="amount-wrapper">
+            <span class="currency">$</span>
+            <input type="number" class="amount-input" placeholder="0" formControlName="amount" min="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Descripción</label>
+          <input type="text" class="form-input" placeholder="Ej: Almuerzo, Uber, Netflix..."
+            formControlName="description" maxlength="60" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Categoría</label>
+          <div class="category-chips">
+            <button *ngFor="let cat of categories" type="button" class="chip"
+              [class.active]="paymentForm.get('category')?.value === cat"
+              (click)="paymentForm.get('category')?.setValue(cat)">
+              {{ cat }}
+            </button>
+          </div>
+        </div>
+
+        <ion-button expand="block" shape="round" [disabled]="paymentForm.invalid" (click)="onPay()">
+          <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+          Confirmar Pago
+        </ion-button>
+
+      </form>
+    </ng-container>
+  </div>
+
+  <div *ngIf="activeSegment === 'history'">
+
+    <div class="card-filter-section" *ngIf="cards.length > 0">
+      <p class="filter-label">Filtrar por tarjeta</p>
+      <div class="card-filter-scroll">
+        <button *ngFor="let card of cards" class="card-filter-chip" [class.active]="filterCardId === card.id"
+          (click)="onCardFilter(card.id!)">
+          <ion-icon [name]="card.type === 'visa' ? 'card-outline' : 'card'"></ion-icon>
+          <span>•••• {{ card.cardNumber }}</span>
+          <span class="chip-type">{{ card.type | uppercase }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="active-filters-bar" *ngIf="activeFilterCount > 0">
+      <span class="filters-count">{{ activeFilterCount }} filtro(s) activo(s)</span>
+      <button class="clear-all-btn" (click)="clearAllFilters()">
+        <ion-icon name="close-circle-outline"></ion-icon>
+        Limpiar todo
+      </button>
+    </div>
+
+    <app-calendar (dateSelected)="onDateFilter($event)" (emojiSelected)="onCategoryFilter($event)"></app-calendar>
+
+    <div class="tx-results">
+      <p class="tx-count" *ngIf="!loadingTx">
+        {{ filteredTransactions.length }} transacción(es)
+        <span *ngIf="activeFilterCount > 0"> encontrada(s)</span>
+      </p>
+      <app-skeleton-loading *ngIf="loadingTx" type="list" [lines]="3"></app-skeleton-loading>
+      <app-transaction-list *ngIf="!loadingTx" [transactions]="filteredTransactions"></app-transaction-list>
+    </div>
+
+  </div>
+
+</ion-content>
